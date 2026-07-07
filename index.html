@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
+<title>15 Dias de Férias Sem Tela</title>
+<style>
+  :root{
+    --cream:#FFF8EE;
+    --cream-2:#FFF1DC;
+    --coral:#FF6B6B;
+    --teal:#3DAFA6;
+    --navy:#1A535C;
+    --yellow:#FFC53D;
+    --purple:#8B7CE8;
+    --green:#5CB86A;
+    --orange:#FF9A4D;
+    --ink:#243B3D;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--cream);
+    font-family:-apple-system,"SF Pro Rounded",BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    color:var(--ink);
+    display:flex;
+    justify-content:center;
+    min-height:100vh;
+  }
+  #phone{
+    width:100%;
+    max-width:460px;
+    min-height:100vh;
+    background:var(--cream);
+    position:relative;
+    overflow-x:hidden;
+  }
+  .screen{
+    display:none;
+    padding:0 0 40px 0;
+    animation:fadein .35s ease;
+  }
+  .screen.active{display:block;}
+  @keyframes fadein{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);}}
+
+  /* ---------- COVER ---------- */
+  #cover{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:40px 30px;
+    background:radial-gradient(circle at 50% 15%, var(--teal) 0%, var(--teal) 38%, var(--cream) 39%);
+  }
+  .eyebrow{
+    color:#fff;
+    letter-spacing:.14em;
+    font-size:12px;
+    font-weight:700;
+    text-transform:uppercase;
+    opacity:.9;
+    margin-bottom:6px;
+  }
+  #cover h1{
+    color:#fff;
+    font-size:34px;
+    line-height:1.08;
+    margin:0 0 18px 0;
+    font-weight:800;
+    letter-spacing:-.01em;
+  }
+  .sun-wrap{
+    width:150px;height:150px;
+    margin:6px auto 22px auto;
+    position:relative;
+  }
+  .sun-core{
+    width:100px;height:100px;
+    border-radius:50%;
+    background:var(--yellow);
+    position:absolute;
+    top:25px;left:25px;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 8px 20px rgba(0,0,0,.12);
+    animation:pulse 3.5s ease-in-out infinite;
+  }
+  @keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.05);}}
+  .sun-core span{font-size:34px;font-weight:800;color:var(--navy);}
+  .ray{
+    position:absolute;
+    width:6px;height:16px;
+    background:var(--yellow);
+    border-radius:4px;
+    top:50%;left:50%;
+    transform-origin:3px 0px;
+  }
+  #cover p.sub{
+    color:var(--navy);
+    font-size:15px;
+    max-width:320px;
+    margin:0 auto 26px auto;
+    line-height:1.5;
+  }
+  .digital-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:#fff;
+    border:1.5px solid var(--teal);
+    color:var(--teal);
+    font-size:12.5px;
+    font-weight:700;
+    padding:8px 14px;
+    border-radius:100px;
+    margin-bottom:26px;
+  }
+  .btn-primary{
+    background:var(--coral);
+    color:#fff;
+    border:none;
+    font-size:16px;
+    font-weight:800;
+    padding:16px 38px;
+    border-radius:100px;
+    box-shadow:0 6px 0 #d94f4f;
+    cursor:pointer;
+    letter-spacing:.01em;
+  }
+  .btn-primary:active{transform:translateY(4px); box-shadow:0 2px 0 #d94f4f;}
+
+  /* ---------- CALENDAR ---------- */
+  #calendar{padding:26px 20px 60px 20px;}
+  .cal-header{
+    display:flex;align-items:center;gap:10px;margin-bottom:6px;
+  }
+  .cal-header h2{font-size:22px;margin:0;font-weight:800;color:var(--navy);}
+  .progress-row{
+    display:flex;align-items:center;gap:12px;
+    margin:14px 0 22px 0;
+  }
+  .progress-track{
+    flex:1;height:10px;background:#EFE6D4;border-radius:100px;overflow:hidden;
+  }
+  .progress-fill{
+    height:100%;background:linear-gradient(90deg,var(--coral),var(--orange));
+    border-radius:100px;transition:width .4s ease;
+  }
+  .progress-label{font-size:13px;font-weight:700;color:var(--navy); white-space:nowrap;}
+  .day-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+  }
+  .day-tile{
+    background:#fff;
+    border-radius:16px;
+    padding:14px 8px 10px 8px;
+    text-align:center;
+    cursor:pointer;
+    border:2px solid transparent;
+    position:relative;
+    box-shadow:0 3px 10px rgba(26,83,92,.06);
+  }
+  .day-tile .num{
+    width:34px;height:34px;
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;font-weight:800;font-size:14px;
+    margin:0 auto 8px auto;
+  }
+  .day-tile .lbl{
+    font-size:10.5px;
+    font-weight:700;
+    color:var(--navy);
+    line-height:1.25;
+    display:block;
+    min-height:26px;
+  }
+  .day-tile.done{border-color:var(--green);}
+  .day-tile.done::after{
+    content:"✓";
+    position:absolute;
+    top:6px;right:8px;
+    color:var(--green);
+    font-weight:900;
+    font-size:13px;
+  }
+  .hint-box{
+    margin-top:24px;
+    background:#fff;
+    border-radius:14px;
+    padding:14px 16px;
+    font-size:12.5px;
+    color:var(--navy);
+    line-height:1.5;
+    border-left:4px solid var(--purple);
+  }
+
+  /* ---------- DAY VIEW ---------- */
+  #dayview{padding:0 0 50px 0;}
+  .day-hero{
+    padding:22px 20px 26px 20px;
+    color:#fff;
+    border-radius:0 0 28px 28px;
+  }
+  .back-btn{
+    background:rgba(255,255,255,.25);
+    border:none;
+    color:#fff;
+    font-weight:700;
+    font-size:13px;
+    padding:8px 14px;
+    border-radius:100px;
+    cursor:pointer;
+    margin-bottom:16px;
+  }
+  .day-hero .daynum{font-size:13px; font-weight:800; letter-spacing:.08em; opacity:.85; text-transform:uppercase;}
+  .day-hero h2{font-size:26px; margin:4px 0 0 0; font-weight:800; line-height:1.15;}
+  .content-pad{padding:22px 20px 0 20px;}
+  .block{margin-bottom:22px;}
+  .block h3{
+    font-size:13px;
+    text-transform:uppercase;
+    letter-spacing:.06em;
+    color:var(--navy);
+    margin:0 0 10px 0;
+    font-weight:800;
+  }
+  .mat-list{list-style:none; margin:0; padding:0;}
+  .mat-list li{
+    display:flex; align-items:flex-start; gap:10px;
+    font-size:14.5px; color:var(--ink); margin-bottom:8px; line-height:1.4;
+  }
+  .mat-list li::before{
+    content:"";
+    width:8px;height:8px;border-radius:50%;
+    background:var(--dot,var(--coral));
+    margin-top:6px; flex-shrink:0;
+  }
+  .step-list{list-style:none; margin:0; padding:0; counter-reset:step;}
+  .step-list li{
+    display:flex; gap:12px; margin-bottom:14px; align-items:flex-start;
+  }
+  .step-num{
+    width:24px;height:24px;border-radius:50%;
+    background:var(--dot,var(--coral));
+    color:#fff; font-weight:800; font-size:12px;
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+    margin-top:1px;
+  }
+  .step-text{font-size:14.5px; line-height:1.45; color:var(--ink);}
+  .skills-box{
+    background:var(--dot,var(--coral));
+    color:#fff;
+    border-radius:14px;
+    padding:14px 16px;
+    font-size:13.5px;
+    line-height:1.5;
+  }
+  .skills-box b{display:block; font-size:12px; text-transform:uppercase; letter-spacing:.05em; margin-bottom:4px; opacity:.9;}
+  .upgrade-box{
+    background:#fff;
+    border:1.6px dashed var(--purple);
+    border-radius:14px;
+    padding:14px 16px;
+    font-size:14px;
+    line-height:1.5;
+    color:var(--navy);
+  }
+  .upgrade-box b{display:block; color:var(--purple); font-size:12px; text-transform:uppercase; letter-spacing:.05em; margin-bottom:6px;}
+  .tip-box{
+    background:#FFF6DC;
+    border-radius:14px;
+    padding:14px 16px 14px 46px;
+    font-size:14px;
+    line-height:1.5;
+    color:var(--navy);
+    position:relative;
+  }
+  .tip-box .icon{
+    position:absolute; left:14px; top:14px;
+    width:22px;height:22px;border-radius:50%;
+    background:var(--yellow);
+    display:flex;align-items:center;justify-content:center;
+    font-weight:900;font-size:13px;color:var(--navy);
+  }
+  .tip-box b{display:block; font-size:12px; text-transform:uppercase; letter-spacing:.05em; margin-bottom:4px;}
+  .done-btn{
+    width:100%;
+    padding:16px;
+    border:none;
+    border-radius:16px;
+    font-size:15px;
+    font-weight:800;
+    cursor:pointer;
+    margin-top:6px;
+    transition:all .2s ease;
+  }
+  .done-btn.off{
+    background:#fff;
+    color:var(--navy);
+    border:2px solid #E4DAC4;
+  }
+  .done-btn.on{
+    background:var(--green);
+    color:#fff;
+  }
+  .nav-row{
+    display:flex; gap:10px; margin-top:14px;
+  }
+  .nav-row button{
+    flex:1;
+    padding:13px;
+    border-radius:14px;
+    border:2px solid #E4DAC4;
+    background:#fff;
+    color:var(--navy);
+    font-weight:700;
+    font-size:13.5px;
+    cursor:pointer;
+  }
+  .nav-row button:disabled{opacity:.35;}
+
+  .foot-note{
+    text-align:center;
+    font-size:11px;
+    color:#9a8f78;
+    padding:26px 30px 10px 30px;
+  }
+
+  /* ---------- CERTIFICATE CTA ---------- */
+  .cert-cta{
+    margin-top:18px;
+    background:linear-gradient(135deg,var(--coral),var(--orange));
+    border-radius:16px;
+    padding:16px;
+  }
+  .cert-cta-inner{
+    display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
+  }
+  .cert-cta-inner span{color:#fff; font-weight:800; font-size:14px;}
+  .btn-cert{
+    background:#fff; color:var(--coral); border:none;
+    font-weight:800; font-size:13px; padding:10px 16px; border-radius:100px; cursor:pointer;
+  }
+
+  /* ---------- CERTIFICATE FORM ---------- */
+  .cert-form{
+    background:#fff; border-radius:14px; padding:16px; margin-bottom:6px;
+  }
+  .cert-form label{
+    display:block; font-size:11.5px; font-weight:700; color:var(--navy);
+    text-transform:uppercase; letter-spacing:.04em; margin:10px 0 5px 0;
+  }
+  .cert-form label:first-child{margin-top:0;}
+  .cert-form input{
+    width:100%; padding:11px 12px; border-radius:10px; border:1.6px solid #E4DAC4;
+    font-size:14.5px; font-family:inherit; color:var(--navy);
+  }
+  .cert-form input:focus{outline:2px solid var(--teal); border-color:var(--teal);}
+
+  /* ---------- CERTIFICATE CARD ---------- */
+  .cert-wrap{padding:14px 16px 0 16px;}
+  .cert-card{
+    position:relative;
+    background:
+      radial-gradient(circle at 8% 12%, rgba(255,197,61,.35) 0%, transparent 45%),
+      radial-gradient(circle at 92% 88%, rgba(61,175,166,.3) 0%, transparent 45%),
+      #FFFDF7;
+    border-radius:22px;
+    padding:0;
+    overflow:hidden;
+    box-shadow:0 10px 30px rgba(26,83,92,.14);
+  }
+  .cert-scallop-top, .cert-scallop-bottom{
+    height:16px;
+    background-image:radial-gradient(circle at 10px 10px, #FF6B6B 9px, transparent 10px);
+    background-size:20px 20px;
+    background-repeat:repeat-x;
+  }
+  .cert-scallop-bottom{
+    transform:rotate(180deg);
+    background-image:radial-gradient(circle at 10px 10px, #3DAFA6 9px, transparent 10px);
+  }
+  .cert-inner{
+    position:relative;
+    border:2.5px dashed #E9C77B;
+    border-radius:16px;
+    margin:14px;
+    padding:26px 20px 22px 20px;
+    text-align:center;
+    overflow:hidden;
+  }
+  .confetti{
+    position:absolute;
+    border-radius:2px;
+    opacity:.8;
+  }
+  .medal{
+    width:74px; height:auto; margin:0 auto 8px auto; display:block;
+  }
+  .cert-kicker{
+    color:var(--teal); font-weight:800; font-size:11px; letter-spacing:.18em; text-transform:uppercase;
+  }
+  .cert-title{
+    color:var(--coral); font-weight:800; font-size:24px; letter-spacing:-.01em;
+    margin-top:4px; transform:rotate(-1.2deg); line-height:1.15;
+  }
+  .cert-subtitle{
+    color:var(--navy); font-weight:800; font-size:12.5px; margin-top:6px; letter-spacing:.06em;
+    text-transform:uppercase; opacity:.85;
+  }
+  .cert-stars{margin:14px 0 4px 0; font-size:14px; letter-spacing:6px; color:var(--yellow);}
+  .cert-line{
+    color:var(--navy); font-size:13px; margin-top:14px; line-height:1.5;
+  }
+  .cert-name{
+    color:var(--coral); font-weight:800; font-size:26px;
+    font-family:"Bradley Hand","Segoe Print","Comic Sans MS",cursive;
+    padding:10px 10px 6px 10px; margin-top:6px;
+    min-height:34px;
+    border-bottom:3px dotted var(--teal);
+    display:inline-block;
+    max-width:100%;
+  }
+  .cert-line2{
+    color:var(--navy); font-size:13px; margin-top:16px; line-height:1.55;
+  }
+  .cert-badges{
+    display:flex; justify-content:center; gap:10px; margin-top:18px; flex-wrap:wrap;
+  }
+  .cert-badge{
+    background:#fff; border:1.6px solid var(--yellow); color:var(--navy);
+    font-size:10.5px; font-weight:700; padding:5px 10px; border-radius:100px;
+  }
+  .cert-date{
+    color:var(--navy); font-size:11.5px; margin-top:20px; opacity:.75;
+  }
+  .cert-signature{
+    margin-top:16px; font-size:11px; color:var(--teal); font-weight:800; letter-spacing:.04em;
+  }
+
+  @media print{
+    .no-print{display:none !important;}
+    body{background:#fff; -webkit-print-color-adjust:exact; print-color-adjust:exact;}
+    #phone{max-width:100%;}
+    .cert-wrap{padding:0;}
+    .cert-card{box-shadow:none;}
+  }
+</style>
+</head>
+<body>
+<div id="phone">
+
+  <!-- COVER -->
+  <div class="screen active" id="cover">
+    <div class="eyebrow">um passeio por dia, sem tela</div>
+    <h1>15 Dias de<br>Férias Sem Tela</h1>
+    <div class="sun-wrap" id="sunwrap">
+      <div class="sun-core"><span>15</span></div>
+    </div>
+    <p class="sub">Uma atividade diferente pra cada dia das férias, com dica de desenvolvimento e jeito de incrementar a brincadeira.</p>
+    <div class="digital-badge">📱 100% digital — consulte no celular quando quiser</div>
+    <button class="btn-primary" onclick="goTo('calendar')">Ver os 15 dias</button>
+  </div>
+
+  <!-- CALENDAR -->
+  <div class="screen" id="calendar">
+    <div style="padding:22px 20px 0 20px;">
+      <div class="cal-header"><h2>Nossos 15 dias</h2></div>
+      <div class="progress-row">
+        <div class="progress-track"><div class="progress-fill" id="progFill" style="width:0%"></div></div>
+        <div class="progress-label" id="progLabel">0/15</div>
+      </div>
+      <div class="day-grid" id="dayGrid"></div>
+      <div class="cert-cta" id="certCta" style="display:none;">
+        <div class="cert-cta-inner">
+          <span>🎉 Os 15 dias foram completos!</span>
+          <button class="btn-cert" onclick="goTo('certificate')">Emitir certificado</button>
+        </div>
+      </div>
+      <div class="hint-box">💡 Toque em um dia pra ver a atividade completa: materiais, passo a passo, o que a criança está desenvolvendo e dicas. Marque como feito direto na tela — não precisa imprimir nada.</div>
+    </div>
+    <div class="foot-note">15 Dias de Férias Sem Tela</div>
+  </div>
+
+  <!-- DAY VIEW -->
+  <div class="screen" id="dayview">
+    <div class="day-hero" id="dayHero">
+      <button class="back-btn" onclick="goTo('calendar')">‹ voltar aos 15 dias</button>
+      <div class="daynum" id="dayNum">DIA 1</div>
+      <h2 id="dayTitle">Massinha Caseira</h2>
+    </div>
+    <div class="content-pad">
+      <div class="block">
+        <h3>Você vai precisar de</h3>
+        <ul class="mat-list" id="matList"></ul>
+      </div>
+      <div class="block">
+        <h3>Como fazer</h3>
+        <ol class="step-list" id="stepList"></ol>
+      </div>
+      <div class="block">
+        <div class="skills-box"><b>O que ela está desenvolvendo</b><span id="skillsText"></span></div>
+      </div>
+      <div class="block">
+        <div class="upgrade-box"><b>Como incrementar a brincadeira</b><span id="upgradeText"></span></div>
+      </div>
+      <div class="block">
+        <div class="tip-box"><span class="icon">!</span><b>Dica</b><span id="tipText"></span></div>
+      </div>
+      <button class="done-btn off" id="doneBtn" onclick="toggleDone()">Marcar como feito hoje ✓</button>
+      <div class="nav-row">
+        <button id="prevBtn" onclick="navDay(-1)">‹ dia anterior</button>
+        <button id="nextBtn" onclick="navDay(1)">próximo dia ›</button>
+      </div>
+    </div>
+    <div class="foot-note">15 Dias de Férias Sem Tela</div>
+  </div>
+  <!-- CERTIFICATE -->
+  <div class="screen" id="certificate">
+    <div style="padding:22px 20px 0 20px;">
+      <button class="back-btn" style="background:#EFE6D4; color:var(--navy);" onclick="goTo('calendar')">‹ voltar aos 15 dias</button>
+    </div>
+    <div style="padding:18px 20px 0 20px;" class="no-print">
+      <div class="cert-form">
+        <label>Nome da criança</label>
+        <input type="text" id="certName" placeholder="Digite o nome aqui" oninput="updateCert()">
+        <label>Data</label>
+        <input type="text" id="certDate" placeholder="Ex: 20/07/2026" oninput="updateCert()">
+      </div>
+    </div>
+
+    <div class="cert-wrap">
+      <div class="cert-card" id="certCard">
+        <div class="cert-scallop-top"></div>
+        <div class="cert-inner" id="certInner">
+          <svg class="medal" viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg">
+            <path d="M35 55 L20 110 L50 95 L80 110 L65 55 Z" fill="#3DAFA6"/>
+            <path d="M42 55 L30 108 L50 97 Z" fill="#2f8e87"/>
+            <circle cx="50" cy="48" r="34" fill="#FFC53D" stroke="#FF6B6B" stroke-width="5"/>
+            <circle cx="50" cy="48" r="24" fill="#FFFDF7" stroke="#FF6B6B" stroke-width="2.5"/>
+            <text x="50" y="57" font-size="26" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" fill="#FF6B6B">15</text>
+          </svg>
+          <div class="cert-kicker">certificado de conquista</div>
+          <div class="cert-title">Diploma de Campeão(ã)</div>
+          <div class="cert-subtitle">dos 15 dias de férias sem tela</div>
+          <div class="cert-stars">★ ★ ★ ★ ★</div>
+          <div class="cert-line">Este diploma certifica com muito orgulho que</div>
+          <div class="cert-name" id="certNamePreview">_______________________</div>
+          <div class="cert-line2">completou o desafio de 15 dias de brincadeiras sem tela,<br>usou a imaginação, se divertiu bastante e mostrou<br>que sabe brincar muito bem longe das telas!</div>
+          <div class="cert-badges">
+            <span class="cert-badge">🎨 criativo(a)</span>
+            <span class="cert-badge">💪 dedicado(a)</span>
+            <span class="cert-badge">🌟 campeão(ã)</span>
+          </div>
+          <div class="cert-date" id="certDatePreview">Data: ____/____/______</div>
+          <div class="cert-signature">15 DIAS DE FÉRIAS SEM TELA</div>
+        </div>
+        <div class="cert-scallop-bottom"></div>
+      </div>
+    </div>
+
+    <div style="padding:20px 20px 0 20px;" class="no-print">
+      <button class="btn-primary" style="width:100%; box-shadow:0 6px 0 #d94f4f;" onclick="window.print()">Imprimir ou salvar em PDF (opcional)</button>
+    </div>
+    <div class="foot-note no-print">15 Dias de Férias Sem Tela</div>
+  </div>
+
+</div>
+
+<script>
+const COLORS = ["#FF6B6B","#3DAFA6","#8B7CE8","#5CB86A","#FFC53D","#FF9A4D"];
+
+const days = [
+{title:"Massinha Caseira",
+ materials:["2 xícaras de farinha de trigo","1 xícara de sal","1 xícara de água morna","2 colheres de sopa de óleo","Corante alimentício (opcional)"],
+ steps:["Misture a farinha e o sal em uma tigela.","Adicione a água morna aos poucos, mexendo bem.","Acrescente o óleo e amasse até ficar uma massa lisa.","Divida em pedaços e coloque corante se quiser colorir.","Deixe a criança modelar formas livres!"],
+ skills:"Coordenação motora fina, criatividade, exploração sensorial",
+ upgrade:"Use forminhas de biscoito, rolinho de macarrão e palitos de sorvete para a criança criar formas e 'esculturas' com a massinha.",
+ tip:"Escolha um cantinho onde ela possa sujar à vontade, ou estenda um lençol/tapete no chão para delimitar o espaço. Assim ela brinca sozinha, sem medo de sujar a casa."},
+
+{title:"Caça ao Tesouro em Casa",
+ materials:["Papel e caneta","Um 'tesouro' (docinho ou brinquedo pequeno)"],
+ steps:["Esconda o tesouro em um cômodo da casa.","Crie 4 a 5 pistas simples que levem de um lugar a outro.","Entregue a primeira pista para a criança começar.","Comemore bastante quando o tesouro for encontrado!"],
+ skills:"Raciocínio lógico, leitura, autonomia",
+ upgrade:"Troque as pistas por desenhos para crianças que ainda não leem, ou aumente o número de pistas para deixar mais desafiador.",
+ tip:"Deixe que ela tente decifrar as pistas sozinha antes de ajudar. A sensação de 'descobrir' por conta própria é o que mais engaja."},
+
+{title:"Piquenique Surpresa",
+ materials:["Toalha ou lençol","Lanchinhos simples","Suco ou água saborizada"],
+ steps:["Escolha um canto da casa, quintal ou varanda.","Estenda a toalha no chão como se fosse um passeio.","Montem o lanche juntos, cada um escolhe uma coisa.","Sentem no chão e aproveitem a 'viagem' sem sair de casa."],
+ skills:"Autonomia, organização, imaginação",
+ upgrade:"Criem um 'passaporte' de viagem imaginária: hoje o piquenique é na praia, amanhã pode virar uma floresta.",
+ tip:"Deixe a criança escolher e montar o próprio prato sozinha, mesmo que fique bagunçado. Autonomia vem antes de perfeição."},
+
+{title:"Pintura com os Dedos",
+ materials:["Tinta guache (ou farinha + água + corante)","Papel grande ou cartolina","Jornal ou plástico para proteger a mesa"],
+ steps:["Proteja a mesa ou o chão com jornal.","Coloque um pouco de cada tinta em pratinhos.","Deixe a criança pintar usando só os dedos e as mãos.","Pendure o desenho para secar e exponha em casa."],
+ skills:"Coordenação motora fina, criatividade, expressão emocional",
+ upgrade:"Peça para ela pintar também com os pés, ou misturar cores nos dedos para descobrir tons novos.",
+ tip:"Reserve um espaço só para sujar: uma mesa forrada, um tapete velho ou um lençol no chão. Delimitado o espaço, ela pode brincar sozinha e à vontade."},
+
+{title:"Cabana de Cobertores",
+ materials:["Cobertores e lençóis","Cadeiras ou sofá","Lanterna","Almofadas"],
+ steps:["Use cadeiras ou o sofá como estrutura de apoio.","Cubra com lençóis e cobertores criando um 'teto'.","Coloque almofadas dentro para deixar aconchegante.","Use a lanterna e contem uma história dentro da cabana."],
+ skills:"Imaginação, planejamento espacial, independência",
+ upgrade:"Adicione um 'crachá de acesso' e uma senha secreta para poder entrar na cabana.",
+ tip:"Deixe que ela monte a cabana sozinha, ou quase sozinha, mesmo que não fique perfeita. O processo de construir é mais importante que o resultado final."},
+
+{title:"Boliche de Garrafinhas",
+ materials:["6 garrafas pet vazias","Uma bolinha (ou meia enrolada em bola)"],
+ steps:["Enfileire as garrafas em formato de triângulo.","Marque no chão a linha de onde vai jogar.","Jogue a bolinha tentando derrubar o máximo de garrafas.","Contem os pontos e joguem várias rodadas seguidas."],
+ skills:"Coordenação motora grossa, noção de números e pontuação",
+ upgrade:"Escreva um número diferente em cada garrafa e somem os pontos das que forem derrubadas em cada rodada.",
+ tip:"Deixe a criança organizar e reorganizar as garrafas sozinha entre as rodadas. Repetir o gesto também faz parte da brincadeira."},
+
+{title:"Festival da Dança em Família",
+ materials:["Playlist com 3 ou 4 músicas animadas","Espaço livre na sala"],
+ steps:["Escolham as músicas favoritas da família.","Cada pessoa inventa um passo de dança diferente.","Formem um trenzinho dançando pela casa toda.","Tirem uma foto ou vídeo da 'coreografia final'."],
+ skills:"Expressão corporal, ritmo, autoconfiança",
+ upgrade:"Gravem um vídeo da coreografia final e assistam juntos depois, como uma verdadeira estreia de filme.",
+ tip:"Deixe a criança ser a 'professora de dança' por alguns minutos e ensinar um passo pra você. Isso fortalece a autoconfiança dela."},
+
+{title:"Horta em Copinho",
+ materials:["Copo ou potinho","Terra","Sementes (feijão cresce rápido)","Água"],
+ steps:["Coloque terra dentro do copinho.","Plante a semente e regue com cuidado.","Deixe em um lugar com luz natural.","Regue todos os dias e acompanhe o crescimento."],
+ skills:"Paciência, responsabilidade, curiosidade científica",
+ upgrade:"Façam um diário com desenhos mostrando como a plantinha muda a cada dia que passa.",
+ tip:"Deixe a criança regar sozinha todos os dias, sem lembrar por ela. A responsabilidade pela plantinha é parte do aprendizado."},
+
+{title:"Circuito de Obstáculos",
+ materials:["Almofadas","Cadeiras","Barbante ou fita crepe","Um livro"],
+ steps:["Monte um percurso: pular almofadas, passar por baixo de uma cadeira, andar em linha reta com o livro na cabeça.","Cronometre o tempo de cada tentativa.","Repitam tentando bater o próprio recorde."],
+ skills:"Coordenação motora grossa, equilíbrio, superação",
+ upgrade:"Adicione um cronômetro e crie um 'quadro de recordes' na parede para acompanhar a evolução.",
+ tip:"Libere um espaço amplo e deixe que ela mesma monte o circuito. Crianças adoram inventar os próprios desafios."},
+
+{title:"Teatro de Fantoches de Meia",
+ materials:["Meias velhas","Botões, lã ou papel para os olhos","Cola e canetinha"],
+ steps:["Decore a meia com olhos e boca.","Vista a meia na mão como um fantoche.","Inventem uma historinha curta juntos.","Apresentem o espetáculo para a família."],
+ skills:"Linguagem, criatividade, expressão emocional",
+ upgrade:"Montem um 'teatrinho' usando uma caixa de papelão como palco para a apresentação.",
+ tip:"Deixe a criança inventar a história sozinha, mesmo que não faça muito sentido. A imaginação livre é o ponto principal aqui."},
+
+{title:"Dia do Chef Mirim",
+ materials:["Pão, frutas e requeijão (ou outros ingredientes simples)","Um prato"],
+ steps:["Escolham um lanche fácil, como sanduíche de frutas.","Deixe a criança montar sozinha, com supervisão.","Decorem o prato de forma criativa e colorida.","Sirvam para a família experimentar a criação."],
+ skills:"Autonomia, coordenação motora fina, noções de alimentação",
+ upgrade:"Montem juntos um 'cardápio' desenhado à mão antes de começar a cozinhar, como um restaurante de verdade.",
+ tip:"Escolha um local fácil de limpar e deixe que ela monte o prato sozinha, mesmo que fique torto. O orgulho de ter feito sozinha vale mais que a estética."},
+
+{title:"Diário de Desenho ao Ar Livre",
+ materials:["Caderno ou folhas soltas","Lápis de cor","Uma prancheta ou livro de apoio"],
+ steps:["Vá para o quintal, varanda ou perto de uma janela.","Escolha algo para observar: planta, nuvem ou bichinho.","Desenhe com calma o que está vendo.","Conte para alguém o que desenhou e por que escolheu."],
+ skills:"Observação, concentração, expressão artística",
+ upgrade:"Peça para ela inventar uma historinha sobre o que desenhou e contar para a família depois.",
+ tip:"Não corrija o desenho nem diga como deveria ficar. Deixe a criança registrar do jeito que ela enxerga o mundo."},
+
+{title:"Carta para Alguém Especial",
+ materials:["Papel e lápis de cor","Envelope (opcional)"],
+ steps:["Escolha uma pessoa especial: avó, tio, amigo.","Escreva ou desenhe uma mensagem carinhosa.","Decore a carta com desenhos.","Entregue ou envie a carta para a pessoa."],
+ skills:"Escrita, empatia, expressão de sentimentos",
+ upgrade:"Gravem um áudio ou vídeo contando por que escolheram aquela pessoa, além da carta escrita.",
+ tip:"Deixe que ela escolha as palavras e os desenhos sozinha, mesmo com erros de escrita. O sentimento importa mais que a ortografia."},
+
+{title:"Vulcão de Bicarbonato",
+ materials:["Bicarbonato de sódio","Vinagre","Corante (opcional)","Garrafinha pequena"],
+ steps:["Coloque 2 colheres de bicarbonato dentro da garrafinha.","Adicione algumas gotas de corante se quiser.","Peça para a criança despejar o vinagre dentro.","Observem a 'erupção' borbulhando!"],
+ skills:"Curiosidade científica, noção de causa e efeito",
+ upgrade:"Testem proporções diferentes de bicarbonato e vinagre e comparem qual delas faz a maior erupção.",
+ tip:"Escolha um local fácil de limpar (área externa ou um lençol/tapete no chão) e deixe a criança despejar o vinagre sozinha, no seu próprio ritmo."},
+
+{title:"Noite de Jogos em Família",
+ materials:["Um jogo de tabuleiro ou baralho que a família já tenha","Um lanchinho tipo pipoca"],
+ steps:["Escolham um jogo para jogar todos juntos.","Façam um campeonato com várias rodadas.","Preparem um lanche para acompanhar.","O vencedor ganha o título de campeão das férias!"],
+ skills:"Raciocínio estratégico, paciência, saber ganhar e perder",
+ upgrade:"Criem uma 'medalha' ou taça caseira de papel para entregar ao campeão da noite.",
+ tip:"Deixe a criança explicar as regras do jogo pra vocês, mesmo que erre algumas coisas. Ensinar também é uma forma de aprender."},
+];
+
+const STORAGE_KEY = 'ferias15_progresso';
+
+function loadCompleted(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(!raw) return new Set();
+    const arr = JSON.parse(raw);
+    if(Array.isArray(arr)) return new Set(arr.filter(n => Number.isInteger(n) && n>=0 && n<15));
+    return new Set();
+  }catch(e){
+    return new Set(); // localStorage indisponivel (ex: preview embutido) -> segue so em memoria
+  }
+}
+
+function saveCompleted(){
+  try{
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(completed)));
+  }catch(e){
+    // localStorage indisponivel -- progresso segue funcionando so nesta sessao
+  }
+}
+
+let completed = loadCompleted();
+let currentDay = 0;
+
+function goTo(screenId){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(screenId).classList.add('active');
+  window.scrollTo(0,0);
+  if(screenId==='calendar') renderCalendar();
+  if(screenId==='certificate'){ loadCertFields(); scatterConfetti(); }
+}
+
+function renderCalendar(){
+  const grid = document.getElementById('dayGrid');
+  grid.innerHTML = '';
+  days.forEach((d,i)=>{
+    const color = COLORS[i % COLORS.length];
+    const tile = document.createElement('div');
+    tile.className = 'day-tile' + (completed.has(i)?' done':'');
+    tile.innerHTML = `<div class="num" style="background:${color}">${i+1}</div><span class="lbl">${d.title}</span>`;
+    tile.onclick = ()=> openDay(i);
+    grid.appendChild(tile);
+  });
+  const pct = Math.round((completed.size/days.length)*100);
+  document.getElementById('progFill').style.width = pct+'%';
+  document.getElementById('progLabel').textContent = completed.size+'/15';
+
+  document.getElementById('certCta').style.display = (completed.size===days.length) ? 'block' : 'none';
+}
+
+function updateCertVisibility(){
+  const cta = document.getElementById('certCta');
+  if(cta) cta.style.display = (completed.size===days.length) ? 'block' : 'none';
+}
+
+function updateCert(){
+  const name = document.getElementById('certName').value.trim();
+  const date = document.getElementById('certDate').value.trim();
+  document.getElementById('certNamePreview').textContent = name || '_______________________';
+  document.getElementById('certDatePreview').textContent = 'Data: ' + (date || '____/____/______');
+  try{
+    localStorage.setItem('ferias15_cert_nome', name);
+    localStorage.setItem('ferias15_cert_data', date);
+  }catch(e){ /* localStorage indisponivel -- segue so em memoria */ }
+}
+
+function loadCertFields(){
+  try{
+    document.getElementById('certName').value = localStorage.getItem('ferias15_cert_nome') || '';
+    document.getElementById('certDate').value = localStorage.getItem('ferias15_cert_data') || '';
+  }catch(e){ /* localStorage indisponivel */ }
+  updateCert();
+}
+
+function scatterConfetti(){
+  const inner = document.getElementById('certInner');
+  if(!inner || inner.querySelector('.confetti')) return; // ja decorado, nao duplicar
+  const colors = ['#FF6B6B','#3DAFA6','#FFC53D','#8B7CE8','#5CB86A','#FF9A4D'];
+  const spots = [
+    {top:'6%',left:'8%'}, {top:'10%',left:'88%'}, {top:'22%',left:'4%'},
+    {top:'28%',left:'93%'}, {top:'46%',left:'5%'}, {top:'50%',left:'92%'},
+    {top:'68%',left:'6%'}, {top:'72%',left:'90%'}, {top:'88%',left:'12%'},
+    {top:'90%',left:'85%'}, {top:'14%',left:'50%'}, {top:'95%',left:'50%'}
+  ];
+  spots.forEach((pos,i)=>{
+    const el = document.createElement('div');
+    const isStar = i % 3 === 0;
+    el.className = 'confetti';
+    el.style.top = pos.top;
+    el.style.left = pos.left;
+    el.style.color = colors[i % colors.length];
+    el.style.background = isStar ? 'transparent' : colors[i % colors.length];
+    el.style.width = isStar ? 'auto' : (5 + (i%3)*2) + 'px';
+    el.style.height = isStar ? 'auto' : (5 + (i%3)*2) + 'px';
+    el.style.fontSize = '13px';
+    el.style.transform = `rotate(${(i*37)%360}deg)`;
+    el.style.pointerEvents = 'none';
+    if(isStar) el.textContent = '★';
+    inner.appendChild(el);
+  });
+}
+
+function openDay(i){
+  currentDay = i;
+  renderDay();
+  goTo('dayview');
+}
+
+function renderDay(){
+  const d = days[currentDay];
+  const color = COLORS[currentDay % COLORS.length];
+  document.getElementById('dayHero').style.background = color;
+  document.getElementById('dayNum').textContent = 'DIA ' + (currentDay+1) + ' DE 15';
+  document.getElementById('dayTitle').textContent = d.title;
+
+  document.getElementById('matList').innerHTML = d.materials.map(m=>`<li style="--dot:${color}">${m}</li>`).join('');
+  document.getElementById('stepList').innerHTML = d.steps.map((s,idx)=>`<li><span class="step-num" style="--dot:${color}">${idx+1}</span><span class="step-text">${s}</span></li>`).join('');
+
+  document.querySelector('.skills-box').style.setProperty('--dot', color);
+  document.getElementById('skillsText').textContent = d.skills;
+  document.getElementById('upgradeText').textContent = d.upgrade;
+  document.getElementById('tipText').textContent = d.tip;
+
+  const btn = document.getElementById('doneBtn');
+  if(completed.has(currentDay)){
+    btn.className = 'done-btn on';
+    btn.textContent = 'Feito hoje! ✓ (toque pra desmarcar)';
+  } else {
+    btn.className = 'done-btn off';
+    btn.textContent = 'Marcar como feito hoje ✓';
+  }
+
+  document.getElementById('prevBtn').disabled = currentDay===0;
+  document.getElementById('nextBtn').disabled = currentDay===days.length-1;
+}
+
+let lastToggle = {day: null, time: 0};
+function toggleDone(){
+  const now = Date.now();
+  if(currentDay === lastToggle.day && now - lastToggle.time < 400) return; // evita duplo toque acidental no mesmo dia
+  lastToggle = {day: currentDay, time: now};
+  if(completed.has(currentDay)) completed.delete(currentDay);
+  else completed.add(currentDay);
+  saveCompleted();
+  renderDay();
+  updateCertVisibility();
+}
+
+function navDay(delta){
+  const next = currentDay + delta;
+  if(next<0 || next>=days.length) return;
+  currentDay = next;
+  renderDay();
+}
+
+// raios do sol na capa
+(function(){
+  const wrap = document.getElementById('sunwrap');
+  for(let i=0;i<12;i++){
+    const ray = document.createElement('div');
+    ray.className='ray';
+    ray.style.transform = `rotate(${i*30}deg) translate(-3px, 34px)`;
+    wrap.appendChild(ray);
+  }
+})();
+</script>
+</body>
+</html>
